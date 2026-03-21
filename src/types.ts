@@ -1,17 +1,24 @@
-export interface User{
-    id: string;
-    name: string;
-    email: string;
-    age?: number
+import { JwtPayload } from "jsonwebtoken";
+
+export interface UserType {
+  _id: string;
+  name: string;
+  email: string;
+  age: number;
+  password?: string;
+  token?: string;
 }
 
 export interface Context {
-  token: string;
-  currentUser?: User;    // populated after auth check
+  user?: {
+    name?: string;
+    email?: string;
+    age?: number;
+  };    // populated after auth check
 }
 
-export interface CreateUserInput {
-  name: string;
-  email: string;
-  age?: number;
+export type MyJwtPayload = JwtPayload & {
+  name?: string
+  email?: string
+  age?: number
 }

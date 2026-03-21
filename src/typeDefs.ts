@@ -2,10 +2,11 @@ import { gql } from "apollo-server";
 
 const typeDefs = gql`
     type User {
-        id: ID!
+        _id: ID!
         name: String!
         email: String!
         age: Int
+        token: String
     }
     
     type Query {
@@ -14,7 +15,13 @@ const typeDefs = gql`
     }
 
     type Mutation {
-        createUser(input: CreateUserInput): User!
+        login(email: String!, password: String!): User!,
+        createUser(
+            name: String!,
+            email: String!,
+            age: Int!,
+            password: String!
+        ): User!
     }
 
     input CreateUserInput {

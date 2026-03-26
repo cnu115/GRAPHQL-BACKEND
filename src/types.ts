@@ -1,12 +1,20 @@
 import { JwtPayload } from "jsonwebtoken";
 
 export interface UserType {
-  _id: string;
-  name: string;
-  email: string;
-  age: number;
+  _id?: string;
+  name?: string;
+  email?: string;
+  age?: number;
   password?: string;
   token?: string;
+  message?: string
+}
+
+export interface UserPagination{
+  data: UserType[];
+  total: number;
+  limit: number;
+  page: number;
 }
 
 export interface Context {

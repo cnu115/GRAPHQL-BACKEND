@@ -8,9 +8,19 @@ const typeDefs = gql`
         age: Int
         token: String
     }
-    
+    type UserPagination{
+        data: [User!]!
+        total: Int!
+        page: Int!
+        limit: Int!
+    }
+    type DeleteUserResponse {
+        success: Boolean!
+        message: String!
+        user: User
+    }
     type Query {
-        getAllUsers: [User]
+        getAllUsers(page: Int!, limit: Int!, search: String!): UserPagination!
         getUser(id: ID!): User
     }
 
@@ -22,6 +32,8 @@ const typeDefs = gql`
             age: Int!,
             password: String!
         ): User!
+
+        deleteUser(id: String!): DeleteUserResponse!
     }
 
     input CreateUserInput {
